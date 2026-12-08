@@ -379,13 +379,67 @@
             <div class="stat-row"><span><strong>Carl</strong></span><span>1 Title</span></div>
             <div class="stat-row"><span><strong>Tim</strong> (Remember him?)</span><span>1 Title</span></div>
             <br>
-            <h3 style="color: var(--accent-red);">The "Participation Trophy" Tier (0 Wins)</h3>
+            <h3 style="color: var(--accent-red);">The "Participation Trophy" Tier - The "0-Ring" Club (0 Wins)</h3>
             <div class="stat-row"><span>Brad, Jason, David, Jay, Eddie</span><span class="red">0 Titles Combined</span></div>
         </div>
 
         <div class="panel">
             <h3>Timeline of Champions (2011&ndash;2026)</h3>
             <div class="timeline" id="timelineContainer"></div>
+        </div>
+    </div>
+
+    <div class="section-title">
+        <span>All-Time Shit-the-Bed Last Place Dwellers</span>
+        <span class="section-subtitle">2011 &ndash; 2026 Records</span>
+    </div>
+
+    <div class="history-grid">
+        <div class="panel">
+            <h3>Bottom of the Cellar Dwellers Count</h3>
+            <div class="stat-row"><span><strong>Jay</strong> (League Bitch #1)</span><span class="gold">3 Anti-Titles</span></div>
+            <div class="stat-row"><span><strong>Larry</strong> (League Bitch #2)</span><span class="gold">3 Anti-Titles</span></div>
+            <div class="stat-row"><span><strong>Eddie</strong></span><span>2 Anti-Titles</span></div>
+            <div class="stat-row"><span><strong>Randy</strong></span><span>2 Anti-Titles</span></div>
+            <div class="stat-row"><span><strong>Tim</strong> (Who cares he is gone)</span><span>2 Anti-Titles</span></div>
+            <div class="stat-row"><span><strong>Brian</strong></span><span>1 Anti-Titles</span></div>
+            <div class="stat-row"><span><strong>Carl</strong></span><span>1 Anti-Titles</span></div>
+            <div class="stat-row"><span><strong>David</strong></span><span>1 Anti-Titles</span></div>
+            <div class="stat-row"><span><strong>Jason</strong></span><span>1 Anti-Titles</span></div>
+            <br>
+            <h3 style="color: var(--accent-red);">Cellar Dwellers in the Making (0 Last Place Finishes)</h3>
+            <div class="stat-row"><span>Andrew, Brad, Paul, Wayne</span><span class="red">0 Anti-Titles Combined</span></div>
+        </div>
+
+        <div class="panel">
+            <h3>Timeline of Last Place Losers (2011&ndash;2026)</h3>
+            <div class="timeline" id="timelineContainerLoser"></div>
+        </div>
+    </div>
+
+    <div class="section-title">
+        <span>Retirements Suspended for Excessive Losses</span>
+        <span class="section-subtitle">in Dollars not EUROs!</span>
+    </div>
+
+    <div class="history-grid">
+        <div class="panel">
+            <h3>2011-2016 Total Losses by Nimrod</h3>
+            <div class="stat-row"><span><strong>Larry</strong> Wow (Wide Open Wallet)</span><span class="gold">$502</span></div>
+            <div class="stat-row"><span><strong>Jay</strong> (Hides this from his Wife)</span><span class="gold">$443</span></div>
+            <div class="stat-row"><span><strong>David</strong></span><span></span>$373</div>
+            <div class="stat-row"><span><strong>Paul</strong></span><span>$373</span></div>
+            <div class="stat-row"><span><strong>Carl</strong></span><span>$368</span></div>
+            <div class="stat-row"><span><strong>Jason</strong></span><span>$364</span></div>
+            <div class="stat-row"><span><strong>Eddie</strong></span><span>$362</span></div>
+            <div class="stat-row"><span><strong>Brian</strong></span><span>$346</span></div>
+            <div class="stat-row"><span><strong>Wayne</strong></span><span>$322</span></div>
+            <div class="stat-row"><span><strong>Randy</strong></span><span>$303</span></div>
+            <div class="stat-row"><span><strong>Tim</strong> (Once again, who cares he is gone)</span><span>$275</span></div>
+            <div class="stat-row"><span><strong>Brad</strong></span><span>$207</span></div>
+            <div class="stat-row"><span><strong>Jim</strong> Legacy Crap #1</span><span>$31</span></div>
+            <div class="stat-row"><span><strong>Andrew</strong></span><span>$27</span></div>
+            <div class="stat-row"><span><strong>Chris</strong> Legacy Crap #2</span><span>$16</span></div>
         </div>
     </div>
 
@@ -412,7 +466,7 @@
 
     const quotes = [
         { author: "Wayne", quote: "Who is the head coach at LSU today?", stat: "43.9% Win Rate" },
-        { author: "Jay", quote: "For the Philosophically and intellectually challenged among us, namely Davi and Larry (and possibly the new guy as he is a Gator, the rules are becoming a little complicated. You might want to consider some type of remedial training for them", stat: "50.8% Win Rate" },
+        { author: "Jay", quote: "For the Philosophically and intellectually challenged among us, namely David and Larry (and possibly the new guy as he is a Gator), the rules are becoming a little complicated. You might want to consider some type of remedial training for them", stat: "50.8% Win Rate" },
         { author: "Andrew", quote: "I have more (so fucking much) faith in Sumrall than several of the crap hires we have had", stat: "52.4% Win Rate" },
         { author: "Paul", quote: "Dang that spread is almost as big as the age gap between David and his classmates", stat: "47.2% Win Rate" },
         { author: "David", quote: "Problem is: Arch is a Cock sucker. If Texas pulls this off, I'm gonna join Wayne in the loony bin", stat: "50.0% Win Rate" },
@@ -434,6 +488,17 @@
         { year: 2021, winner: "Brian" }, { year: 2022, winner: "Tim" },
         { year: 2023, winner: "Paul" },  { year: 2024, winner: "Randy" },
         { year: 2025, winner: "Randy" }, { year: 2026, winner: "Brian" }
+    ];
+
+    const loserhistory = [
+        { year: 2011, winner: "Randy" },  { year: 2012, winner: "Carl" },
+        { year: 2013, winner: "Jay" },    { year: 2014, winner: "Larry" },
+        { year: 2015, winner: "Jay" },    { year: 2016, winner: "Jay" },
+        { year: 2017, winner: "David" },  { year: 2018, winner: "Tim" },
+        { year: 2019, winner: "Brian" },  { year: 2020, winner: "Eddie" },
+        { year: 2021, winner: "Randy" },  { year: 2022, winner: "Larry" },
+        { year: 2023, winner: "Jason" },  { year: 2024, winner: "Tim" },
+        { year: 2025, winner: "Larry" },  { year: 2026, winner: "Eddie" }
     ];
 
     function renderTable(data) {
@@ -500,9 +565,18 @@
         });
     }
 
+    function renderTimelineLoser() {
+        const container = document.getElementById("timelineContainerLoser");
+        container.innerHTML = "";
+        loserhistory.forEach(h => {
+            container.innerHTML += `<div class="year-pill">${h.year}: <span>${h.winner}</span></div>`;
+        });
+    }
+
     renderTable(players);
     renderQuotes();
     renderTimeline();
+    renderTimelineLoser();
 </script>
 
 </body>
