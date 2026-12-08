@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 CFB Pick'em | The Annual Charity Foundation</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --bg-hover: #334155;
+            --accent-gold: #fbbf24;
+            --accent-red: #ef4444;
+            --accent-green: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+            font-style: italic;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .kpi-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .kpi-card h3 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .kpi-card .value {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .kpi-card .subtext {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .gold { color: var(--accent-gold); }
+        .red { color: var(--accent-red); }
+        .green { color: var(--accent-green); }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-left: 4px solid var(--accent-gold);
+            padding-left: 12px;
+        }
+
+        .section-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: normal;
+        }
+
+        .table-container {
+            background-color: var(--bg-card);
+            border-radius: 10px;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            margin-bottom: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #0b1120;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        th:hover {
+            color: var(--text-main);
+        }
+
+        tr:hover {
+            background-color: var(--bg-hover);
+        }
+
+        .badge {
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+
+        .badge-champ { background-color: rgba(251, 191, 36, 0.2); color: var(--accent-gold); }
+        .badge-coinflip { background-color: rgba(148, 163, 184, 0.2); color: var(--text-muted); }
+        .badge-donor { background-color: rgba(239, 68, 68, 0.2); color: var(--accent-red); }
+
+        .quote-spotlight {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid var(--accent-gold);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .quote-text {
+            font-size: 1.3rem;
+            font-style: italic;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+
+        .quote-author {
+            font-weight: bold;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn {
+            background-color: var(--accent-gold);
+            color: #0f172a;
+            border: none;
+            padding: 10px 20px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .quotes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .quote-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .quote-card p {
+            font-style: italic;
+            color: #e2e8f0;
+            margin-bottom: 15px;
+        }
+
+        .quote-card .meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border-color);
+            padding-top: 10px;
+            font-size: 0.85rem;
+        }
+
+        .history-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .history-grid { grid-template-columns: 1fr; }
+        }
+
+        .panel {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .panel h3 {
+            margin-bottom: 15px;
+            color: var(--accent-gold);
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .stat-row:last-child { border-bottom: none; }
+
+        .timeline {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .year-pill {
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+        }
+
+        .year-pill span {
+            color: var(--accent-gold);
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>The 2026 CFB Charity Fund</h1>
+        <p>"Where 12 grown men collectively fail to beat a coin flip (48.8% group accuracy) and buy Brian free lunch."</p>
+    </header>
+
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <h3>2026 Top Freeloader</h3>
+            <div class="value gold">BRIAN</div>
+            <div class="subtext">134-112 (54.5%) &bull; Owes $0 &bull; Eating Good</div>
+        </div>
+        <div class="kpi-card">
+            <h3>Chief Lunch Sponsor</h3>
+            <div class="value red">EDDIE</div>
+            <div class="subtext">99-147 (40.2%) &bull; Paying for 2.52 Lunches</div>
+        </div>
+        <div class="kpi-card">
+            <h3>Group IQ vs. A Quarter</h3>
+            <div class="value">48.8%</div>
+            <div class="subtext">1,441 / 2,952 Picks &bull; Vegas Loves You Guys</div>
+        </div>
+        <div class="kpi-card">
+            <h3>Total Pot Owed</h3>
+            <div class="value green">$395</div>
+            <div class="subtext">12 Lunches Funded by Pure Delusion</div>
+        </div>
+    </div>
+
+    <div class="section-title">
+        <span>2026 Standings &amp; Financial Regret</span>
+        <span class="section-subtitle">Click column headers to sort</span>
+    </div>
+
+    <div class="table-container">
+        <table id="standingsTable">
+            <thead>
+                <tr>
+                    <th onclick="sortTable(0)">Rank</th>
+                    <th onclick="sortTable(1)">Player</th>
+                    <th onclick="sortTable(2)">Status</th>
+                    <th onclick="sortTable(3)">Correct (of 246)</th>
+                    <th onclick="sortTable(4)">Win %</th>
+                    <th onclick="sortTable(5)">Top 3</th>
+                    <th onclick="sortTable(6)">Bot 4</th>
+                    <th onclick="sortTable(7)">Owed ($)</th>
+                    <th onclick="sortTable(8)">Lunches Bought</th>
+                </tr>
+            </thead>
+            <tbody id="standingsBody"></tbody>
+        </table>
+    </div>
+
+    <div class="section-title">
+        <span>The Group Chat Hall of Shame</span>
+        <span class="section-subtitle">Actual excuses &amp; wisdom from 2026</span>
+    </div>
+
+    <div class="quote-spotlight">
+        <div class="quote-text" id="spotlightQuote">"I will not be exercising my BF powers. My picks simply suck too bad to matter"</div>
+        <div class="quote-author" id="spotlightAuthor">&mdash; Eddie (40.2% Win Rate)</div>
+        <button class="btn" onclick="randomQuote()">Generate Another Terrible Take</button>
+    </div>
+
+    <div class="quotes-grid" id="quotesGrid"></div>
+
+    <div class="section-title">
+        <span>Historical Dominance &amp; The "0-Ring" Club</span>
+        <span class="section-subtitle">2011 &ndash; 2026 Records</span>
+    </div>
+
+    <div class="history-grid">
+        <div class="panel">
+            <h3>All-Time Trophy Count</h3>
+            <div class="stat-row"><span><strong>Randy</strong> (The Dynasty)</span><span class="gold">5 Titles</span></div>
+            <div class="stat-row"><span><strong>Brian</strong> (2026 Champ)</span><span class="gold">3 Titles</span></div>
+            <div class="stat-row"><span><strong>Wayne</strong></span><span>2 Titles</span></div>
+            <div class="stat-row"><span><strong>Larry</strong></span><span>2 Titles</span></div>
+            <div class="stat-row"><span><strong>Paul</strong></span><span>2 Titles</span></div>
+            <div class="stat-row"><span><strong>Carl</strong></span><span>1 Title</span></div>
+            <div class="stat-row"><span><strong>Tim</strong> (Remember him?)</span><span>1 Title</span></div>
+            <br>
+            <h3 style="color: var(--accent-red);">The "Participation Trophy" Tier (0 Wins)</h3>
+            <div class="stat-row"><span>Brad, Jason, David, Jay, Eddie</span><span class="red">0 Titles Combined</span></div>
+        </div>
+
+        <div class="panel">
+            <h3>Timeline of Champions (2011&ndash;2026)</h3>
+            <div class="timeline" id="timelineContainer"></div>
+        </div>
+    </div>
+
+    <footer>
+        Built from official 2026 League Data. Please pay your debts promptly so Brian doesn't starve.
+    </footer>
+</div>
+
+<script>
+    const players = [
+        { rank: 1, name: "Brian", correct: 134, pct: 54.47, top3: 7, bot4: 1, owed: 0, lunches: 0.00, tag: "The Landlord", badge: "badge-champ" },
+        { rank: 2, name: "Carl", correct: 135, pct: 54.88, top3: 5, bot4: 2, owed: 4, lunches: 0.12, tag: "Highest %, Still Owes $4", badge: "badge-coinflip" },
+        { rank: 3, name: "Jay", correct: 125, pct: 50.81, top3: 3, bot4: 3, owed: 19, lunches: 0.58, tag: "Barely Above Water", badge: "badge-coinflip" },
+        { rank: 4, name: "Paul", correct: 116, pct: 47.15, top3: 1, bot4: 3, owed: 24, lunches: 0.73, tag: "Sub-500 & Lucky", badge: "badge-coinflip" },
+        { rank: 5, name: "Andrew", correct: 129, pct: 52.44, top3: 5, bot4: 4, owed: 27, lunches: 0.82, tag: "Bad Timing", badge: "badge-coinflip" },
+        { rank: 6, name: "Jason", correct: 124, pct: 50.41, top3: 5, bot4: 5, owed: 31, lunches: 0.94, tag: "Thanos Equilibrium", badge: "badge-coinflip" },
+        { rank: 7, name: "David", correct: 123, pct: 50.00, top3: 3, bot4: 5, owed: 33, lunches: 1.00, tag: "Literal Coin Flip", badge: "badge-coinflip" },
+        { rank: 8, name: "Brad", correct: 120, pct: 48.78, top3: 7, bot4: 5, owed: 33, lunches: 1.00, tag: "Boom or Bust", badge: "badge-coinflip" },
+        { rank: 9, name: "Randy", correct: 118, pct: 47.97, top3: 3, bot4: 5, owed: 34, lunches: 1.03, tag: "Washed Dynasty", badge: "badge-donor" },
+        { rank: 10, name: "Larry", correct: 110, pct: 44.72, top3: 1, bot4: 6, owed: 53, lunches: 1.61, tag: "Needs Remedial Training", badge: "badge-donor" },
+        { rank: 11, name: "Wayne", correct: 108, pct: 43.90, top3: 1, bot4: 7, owed: 54, lunches: 1.64, tag: "Loony Bin Resident", badge: "badge-donor" },
+        { rank: 12, name: "Eddie", correct: 99, pct: 40.24, top3: 1, bot4: 10, owed: 83, lunches: 2.52, tag: "Human ATM", badge: "badge-donor" }
+    ];
+
+    const quotes = [
+        { author: "Wayne", quote: "Who is the head coach at LSU today?", stat: "43.9% Win Rate" },
+        { author: "Jay", quote: "For the Philosophically and intellectually challenged among us, namely Davi and Larry (and possibly the new guy as he is a Gator, the rules are becoming a little complicated. You might want to consider some type of remedial training for them", stat: "50.8% Win Rate" },
+        { author: "Andrew", quote: "I have more (so fucking much) faith in Sumrall than several of the crap hires we have had", stat: "52.4% Win Rate" },
+        { author: "Paul", quote: "Dang that spread is almost as big as the age gap between David and his classmates", stat: "47.2% Win Rate" },
+        { author: "David", quote: "Problem is: Arch is a Cock sucker. If Texas pulls this off, I'm gonna join Wayne in the loony bin", stat: "50.0% Win Rate" },
+        { author: "Brian", quote: "David, you have experience with road kill. Will you please get Michigan's dead body off the side of the road", stat: "2026 Champion" },
+        { author: "Jason", quote: "Sorry fer yer loss Bergie. Toughts and prayers", stat: "50.4% Win Rate" },
+        { author: "Eddie", quote: "I will not be exercising my BF powers. My picks simply suck too bad to matter", stat: "40.2% Win Rate (Dead Last)" },
+        { author: "Brad", quote: "Upset stomach on a long flight? Good thing you got your Depends on", stat: "48.8% Win Rate" },
+        { author: "Carl", quote: "Well yall got 3 freebies on me. Damn kids distracted me this am", stat: "54.9% Win Rate (Still Lost)" },
+        { author: "Randy", quote: "Shut up Lsloser. Maybe his son has a tshirt resource and does not like varsity", stat: "48.0% Win Rate" },
+        { author: "Larry", quote: "Wow, you all stayed away from that Jean comment, I think you all are still whooped!", stat: "44.7% Win Rate" }
+    ];
+
+    const history = [
+        { year: 2011, winner: "Brian" }, { year: 2012, winner: "Randy" },
+        { year: 2013, winner: "Larry" }, { year: 2014, winner: "Wayne" },
+        { year: 2015, winner: "Larry" }, { year: 2016, winner: "Carl" },
+        { year: 2017, winner: "Paul" },  { year: 2018, winner: "Randy" },
+        { year: 2019, winner: "Randy" }, { year: 2020, winner: "Wayne" },
+        { year: 2021, winner: "Brian" }, { year: 2022, winner: "Tim" },
+        { year: 2023, winner: "Paul" },  { year: 2024, winner: "Randy" },
+        { year: 2025, winner: "Randy" }, { year: 2026, winner: "Brian" }
+    ];
+
+    function renderTable(data) {
+        const tbody = document.getElementById("standingsBody");
+        tbody.innerHTML = "";
+        data.forEach(p => {
+            tbody.innerHTML += `
+                <tr>
+                    <td><strong>#${p.rank}</strong></td>
+                    <td><strong>${p.name}</strong></td>
+                    <td><span class="badge ${p.badge}">${p.tag}</span></td>
+                    <td>${p.correct}</td>
+                    <td>${p.pct.toFixed(1)}%</td>
+                    <td>${p.top3}</td>
+                    <td>${p.bot4}</td>
+                    <td class="${p.owed === 0 ? 'green' : 'red'}"><strong>$${p.owed}</strong></td>
+                    <td>${p.lunches.toFixed(2)}</td>
+                </tr>
+            `;
+        });
+    }
+
+    let sortDir = true;
+    function sortTable(colIndex) {
+        const keys = ['rank', 'name', 'tag', 'correct', 'pct', 'top3', 'bot4', 'owed', 'lunches'];
+        const key = keys[colIndex];
+        players.sort((a, b) => {
+            if (typeof a[key] === 'string') {
+                return sortDir ? a[key].localeCompare(b[key]) : b[key].localeCompare(a[key]);
+            }
+            return sortDir ? a[key] - b[key] : b[key] - a[key];
+        });
+        sortDir = !sortDir;
+        renderTable(players);
+    }
+
+    function renderQuotes() {
+        const grid = document.getElementById("quotesGrid");
+        grid.innerHTML = "";
+        quotes.forEach(q => {
+            grid.innerHTML += `
+                <div class="quote-card">
+                    <p>"${q.quote}"</p>
+                    <div class="meta">
+                        <strong class="gold">&mdash; ${q.author}</strong>
+                        <span style="color: var(--text-muted);">${q.stat}</span>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    function randomQuote() {
+        const random = quotes[Math.floor(Math.random() * quotes.length)];
+        document.getElementById("spotlightQuote").innerText = `"${random.quote}"`;
+        document.getElementById("spotlightAuthor").innerText = `— ${random.author} (${random.stat})`;
+    }
+
+    function renderTimeline() {
+        const container = document.getElementById("timelineContainer");
+        container.innerHTML = "";
+        history.forEach(h => {
+            container.innerHTML += `<div class="year-pill">${h.year}: <span>${h.winner}</span></div>`;
+        });
+    }
+
+    renderTable(players);
+    renderQuotes();
+    renderTimeline();
+</script>
+
+</body>
+</html>
